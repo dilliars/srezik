@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MaterialInventoryControlApp.SuppliersWindow"
+        Title="{Binding MaterialName}"
+        Width="700" Height="500"
+        Background="White">
+
+    <Window.Styles>
+        <Style Selector="DataGrid">
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" 
+                   Text="{Binding MaterialName}" 
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   Foreground="#546F94"
+                   Margin="0,0,0,16"/>
+
+        <!-- Таблица поставщиков -->
+        <DataGrid x:Name="SuppliersGrid" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Поставщик" 
+                                    Binding="{Binding Name}" 
+                                    Width="*"/>
+                <DataGridTextColumn Header="Рейтинг" 
+                                    Binding="{Binding Rating}" 
+                                    Width="100"/>
+                <DataGridTextColumn Header="Дата начала" 
+                                    Binding="{Binding StartDate}" 
+                                    Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Кнопка Назад -->
+        <Button Grid.Row="2" 
+                Content="Назад" 
+                HorizontalAlignment="Right" 
+                Margin="0,16,0,0"
+                Click="Back_Click"/>
+    </Grid>
+</Window>

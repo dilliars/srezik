@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MaterialInventoryControlApp.MaterialEditWindow"
+        Title="Добавление материала"
+        Width="500" Height="550"
+        Background="White">
+
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock x:Name="TitleText" FontSize="18" FontWeight="Bold" Foreground="#546F94"/>
+
+        <TextBlock Text="Наименование"/>
+        <TextBox x:Name="NameBox" Watermark="Введите название"/>
+
+        <TextBlock Text="Тип материала"/>
+        <ComboBox x:Name="TypeBox" PlaceholderText="Выберите тип"/>
+
+        <TextBlock Text="Количество на складе"/>
+        <NumericUpDown x:Name="StockBox" Minimum="0" FormatString="0.##"/>
+
+        <TextBlock Text="Единица измерения"/>
+        <TextBox x:Name="UnitBox" Watermark="кг, л, шт"/>
+
+        <TextBlock Text="Количество в упаковке"/>
+        <NumericUpDown x:Name="PackBox" Minimum="0.01" FormatString="0.##"/>
+
+        <TextBlock Text="Минимальное количество"/>
+        <NumericUpDown x:Name="MinBox" Minimum="0" FormatString="0.##"/>
+
+        <TextBlock Text="Цена за единицу"/>
+        <NumericUpDown x:Name="PriceBox" Minimum="0" FormatString="0.00"/>
+
+        <DockPanel HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Назад" Click="Back_Click" Margin="0,0,8,0"/>
+            <Button Content="Сохранить" Classes="accent" Click="Save_Click"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
